@@ -11,9 +11,9 @@ math: true
 ---
 <!--more-->
 
-# 1. XOR-Based Metric Spaces
+# XOR-Based Metric Spaces
 
-## 1.1 The Hamming metric
+## The Hamming metric
 
 Let us fix a length $D$ and consider the set of all $D$-bit strings. We number
 bit positions from the right, starting at $0$: bit $D{-}1$ is the most
@@ -83,7 +83,7 @@ the other. For all its elegance, however, the Hamming geometry has three shortco
   of $2^D$ values, which would allow steps as small as
   $1/(2^D{-}1)$ of the scale.
 
-Contrast this with the space we build in this chapter. The Graywalk
+Contrast this with the space we build in this post. The Graywalk
 metric uses all the information the mask carries, measuring distance
 on a scale of $2^D$ values. Every distance, measured from any fixed
 string, is achieved by exactly one string, so distance now locates a
@@ -93,9 +93,9 @@ of units lands on a uniquely determined point. To understand how the
 Graywalk metric works, let us first take a closer look at the
 reflected binary code, better known as the Gray code.
 
-## 1.2 The Graywalk metric
+## The Graywalk metric
 
-### 1.2.1 Gray codes
+### Gray codes
 
 For what follows, it helps to read a bit string geometrically, as a
 root-to-leaf path in a complete binary tree of depth $D$
@@ -153,7 +153,7 @@ bit, and every leaf is visited exactly once.
   <em><br/>Figure 1.4. The Gray walk on a depth-$4$ tree. Starting from the left-most path $\mathtt{0000}$ and hopping between leaves while flipping exactly one bit per hop visits every leaf exactly once, in the order $\mathtt{0000},$ $\mathtt{0001},$ $\mathtt{0011},$ $\mathtt{0010},$ $\mathtt{0110},$ $\mathtt{0111},$ $\mathtt{0101},$ $\mathtt{0100},$ $\mathtt{1100},$ $\mathtt{1101},$ $\mathtt{1111},$ $\mathtt{1110},$ $\mathtt{1010},$ $\mathtt{1011},$ $\mathtt{1001},$ $\mathtt{1000}$. The small number beneath each leaf is the leaf's position in the walk: following the arcs visits the indices in order $0, 1, 2, \dots$. Each hop flips exactly one bit, so consecutive labels always differ in a single position. The jump lengths follow the ruler pattern $1, 2, 1, 4, 1, 2, 1, 8, 1, 2, 1, 4, 1, 2, 1$.</em>
 </p>
 
-### 1.2.2 Generating the walk
+### Generating the walk
 
 Fortunately, converting a number between its binary encoding and its
 Gray code encoding is straightforward, with closed formulas in both
@@ -192,7 +192,7 @@ the figures, $\mathrm{path}_0 = \mathtt{0000}$). The small number
 beneath each leaf in Figure 1.4 is the $n$ for which
 $\mathrm{path}_n$ is that leaf.
 
-### 1.2.3 Distance as hops
+### Distance as hops
 
 Figure 1.5(a) shows two paths on the depth-$4$ tree:
 $x = \mathtt{0110}$ and $y = \mathtt{1010}$. Let us analyse what happens if we XOR them:
@@ -269,7 +269,7 @@ $d_G(x, y) = 8$ hops, along its own route.
   <em><br/>Figure 1.6. Two trails between the example pair $x = \mathtt{0110}$ (blue) and $y = \mathtt{1010}$ (red). The blue hops follow the trail anchored at $x$ and reach $y$ in exactly $d_G(x, y) = 8$ hops; the red hops follow the trail anchored at $y$ and reach $x$ in the same number of hops. The two trails share only their endpoints, $x$ and $y$. Each trail is calibrated to its own anchor: positions on the blue trail measure distance to $x$, positions on the red trail distance to $y$.</em>
 </p>
 
-### 1.2.4 Incremental movement: pull and push
+### Incremental movement: pull and push
 
 But how do we actually pull and push points in this metric space? The
 important realization is that updating $x$ relative to $y$ must happen
@@ -308,7 +308,7 @@ scale cannot offer.
   <em><br/>Figure 1.7. Four hops from $x = \mathtt{0110}$ toward $y = \mathtt{1010}$ along two different trails. The blue hops follow $x$'s trail and reach $\mathtt{0000}$, where the distance to $y$ has grown to $12$, marked wrong. The red hops follow $y$'s trail and reach $\mathtt{1100}$, where the distance to $y$ has shrunk to $4$, marked correct.</em>
 </p>
 
-### 1.2.5 The metric axioms
+### The metric axioms
 
 For a distance to count as a metric, it must satisfy four rules. It
 must never be negative, it must be zero only for identical points, it
@@ -380,7 +380,7 @@ $\square$
 For example, at $D = 4$, $a = \mathtt{1100}$ and $b = \mathtt{0100}$
 give $f(a) = 8$ and $f(b) = 7$, while $f(a \oplus b) = f(\mathtt{1000}) = 15$.
 
-## 1.3 Kademlia's XOR metric
+## Kademlia's XOR metric
 
 While the Graywalk metric is energy-efficient in hardware (a
 walk that flips exactly one bit per hop minimizes switching activity,
@@ -450,7 +450,7 @@ The Kademlia DHT, which introduced the XOR metric, never needed to
 pull or push points through this space. Fortunately, movement in the
 XOR metric is straightforward.
 
-### 1.3.1 Incremental movement: pull and push
+### Incremental movement: pull and push
 
 Movement in the XOR metric is plain integer arithmetic. Writing
 $d_K(x, y)$ for the mask $x \oplus y$ read as an unsigned integer,
@@ -471,7 +471,7 @@ and $y = \mathtt{1010}$ sit at distance $12$. A pull of $h_b = 4$ gives
 $x' = \mathtt{1010} \oplus 8 = \mathtt{0010}$, exactly four hops closer to $y$,
 computed with one subtraction and one XOR.
 
-### 1.3.2 The metric axioms
+### The metric axioms
 
 The weighted view makes the four metric axioms cheap to verify for
 the XOR metric.
